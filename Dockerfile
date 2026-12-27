@@ -1,7 +1,7 @@
 FROM eclipse-temurin:17-jdk AS build
 WORKDIR /src
 RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
-COPY Tomato-Live-main.zip .
+COPY tomato-live-backend.zip .
 RUN unzip -q Tomato-Live-main.zip \
     && mv Tomato-Live-main/* Tomato-Live-main/.mvn . \
     && rm -rf Tomato-Live-main Tomato-Live-main.zip
